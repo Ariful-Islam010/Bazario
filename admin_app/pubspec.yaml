@@ -1,0 +1,70 @@
+name: admin_app
+description: "Bazario Admin - Super Admin Control Portal"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Supabase Backend
+  supabase_flutter: ^2.8.4
+
+  # UI & Fonts
+  google_fonts: ^8.1.0
+  cached_network_image: ^3.4.1
+  flutter_svg: ^2.0.17
+  shimmer: ^3.0.0
+
+  # Charts & Analytics
+  fl_chart: ^0.70.2
+
+  # Navigation
+  go_router: ^15.1.2
+
+  # Utilities
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  equatable: ^2.0.7
+  dartz: ^0.10.1
+  logger: ^2.4.0
+
+  # Image Handling
+  image_picker: ^1.1.2
+
+  # Connectivity
+  connectivity_plus: ^7.3.1
+
+  # Local storage
+  shared_preferences: ^2.5.3
+
+  # Form validation
+  formz: ^0.8.0
+
+  # Animations
+  flutter_animate: ^4.5.2
+
+  # Data table
+  data_table_2: ^2.5.15
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.5.4
+  riverpod_generator: ^2.6.5
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/

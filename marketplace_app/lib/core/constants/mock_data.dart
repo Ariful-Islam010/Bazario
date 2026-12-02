@@ -1,0 +1,243 @@
+import '../../features/customer/home/models/category_model.dart';
+import '../../features/customer/home/providers/home_provider.dart';
+import '../../features/customer/product/models/product_model.dart';
+import '../../features/customer/orders/models/order_model.dart';
+
+class MockData {
+  MockData._();
+
+  static const List<BannerModel> banners = [
+    BannerModel(
+      id: 'banner-1',
+      title: 'মেগা সেল উৎসব! ৫০% পর্যন্ত ছাড়',
+      imageUrl: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1000&q=80',
+      isActive: true,
+    ),
+    BannerModel(
+      id: 'banner-2',
+      title: 'নতুন স্মার্টফোন কালেকশন ২০২৬',
+      imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1000&q=80',
+      isActive: true,
+    ),
+    BannerModel(
+      id: 'banner-3',
+      title: 'প্রিমিয়াম ফ্যাশন ও গ্যাজেট অফার',
+      imageUrl: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000&q=80',
+      isActive: true,
+    ),
+  ];
+
+  static final List<CategoryModel> categories = [
+    CategoryModel(
+      id: 'cat-1',
+      name: 'ইলেকট্রনিক্স',
+      iconName: 'devices',
+      imageUrl: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&q=80',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    CategoryModel(
+      id: 'cat-2',
+      name: 'ফ্যাশন ও পোশাক',
+      iconName: 'checkroom',
+      imageUrl: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&q=80',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    CategoryModel(
+      id: 'cat-3',
+      name: 'স্মার্টফোন ও গ্যাজেট',
+      iconName: 'smartphone',
+      imageUrl: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    CategoryModel(
+      id: 'cat-4',
+      name: 'গ্রোসারি ও খাদ্যপণ্য',
+      iconName: 'shopping_basket',
+      imageUrl: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    CategoryModel(
+      id: 'cat-5',
+      name: 'হোম ও লিভিং',
+      iconName: 'home',
+      imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400&q=80',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    CategoryModel(
+      id: 'cat-6',
+      name: 'বিউটি ও কেয়ার',
+      iconName: 'spa',
+      imageUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+  ];
+
+  static final List<ProductModel> products = [
+    ProductModel(
+      id: 'prod-1',
+      sellerId: 'seller-1',
+      categoryId: 'cat-1',
+      title: 'Sony WH-1000XM5 ওয়্যারলেস হেডফোন',
+      description: 'অ্যাডভান্সড অ্যাক্টিভ নয়েজ ক্যানসেলেশন, ৩০ ঘণ্টার ব্যাটারি লাইফ ও প্রিমিয়াম সাউন্ড কোয়ালিটি। আল্ট্রা কমফোর্ট কুশন ও ক্রিস্টাল ক্লিয়ার কল।',
+      price: 34500.0,
+      discountPrice: 29990.0,
+      stock: 15,
+      images: const [
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',
+        'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80',
+      ],
+      rating: 4.9,
+      reviewCount: 128,
+      isFeatured: true,
+      isActive: true,
+      sellerName: 'সনি বাংলাদেশ অফিশিয়াল',
+      categoryName: 'ইলেকট্রনিক্স',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    ProductModel(
+      id: 'prod-2',
+      sellerId: 'seller-1',
+      categoryId: 'cat-3',
+      title: 'Apple Watch Series 9 GPS 45mm',
+      description: 'অলওয়েজ-অন রেটিনা ডিসপ্লে, হার্ট রেট ও অক্সিজেন মনিটর, ওয়াটার রেজিস্ট্যান্ট ৫০ মিটার। ডাবল ট্যাপ জেসচার নিয়ন্ত্রণ।',
+      price: 52000.0,
+      discountPrice: 48500.0,
+      stock: 8,
+      images: const [
+        'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80',
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80',
+      ],
+      rating: 4.8,
+      reviewCount: 94,
+      isFeatured: true,
+      isActive: true,
+      sellerName: 'গ্যাজেট অ্যান্ড গিয়ার',
+      categoryName: 'স্মার্টফোন ও গ্যাজেট',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    ProductModel(
+      id: 'prod-3',
+      sellerId: 'seller-2',
+      categoryId: 'cat-2',
+      title: 'প্রিমিয়াম পিউর কটন ফর্মাল শার্ট',
+      description: '১০০% ইজিপশিয়ান কটন কাপড়ে তৈরি আরামদায়ক ও রুচিশীল ফর্মাল শার্ট। অফিস ও যেকোনো ফরমাল অনুষ্ঠানের জন্য উপযুক্ত।',
+      price: 2450.0,
+      discountPrice: 1850.0,
+      stock: 45,
+      images: const [
+        'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80',
+        'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&q=80',
+      ],
+      rating: 4.7,
+      reviewCount: 65,
+      isFeatured: true,
+      isActive: true,
+      sellerName: 'স্টাইল হাব বিডি',
+      categoryName: 'ফ্যাশন ও পোশাক',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    ProductModel(
+      id: 'prod-4',
+      sellerId: 'seller-2',
+      categoryId: 'cat-1',
+      title: 'Logitech MX Master 3S ওয়্যারলেস মাউস',
+      description: '৮কে ডিপিআই সেন্সর, সাইলেন্ট ক্লিক, আল্ট্রাফাস্ট ম্যাগস্পিড স্ক্রলিং। ইউএসবি-সি কুইক চার্জিং।',
+      price: 11500.0,
+      discountPrice: 9800.0,
+      stock: 22,
+      images: const [
+        'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&q=80',
+      ],
+      rating: 4.9,
+      reviewCount: 210,
+      isFeatured: true,
+      isActive: true,
+      sellerName: 'টেক ভিউ',
+      categoryName: 'ইলেকট্রনিক্স',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    ProductModel(
+      id: 'prod-5',
+      sellerId: 'seller-3',
+      categoryId: 'cat-4',
+      title: 'প্রিমিয়াম অর্গানিক সুন্দরবন মধু (১ কেজি)',
+      description: 'খাঁটি প্রাকৃতিক সুন্দরবনের মধু। কোনো ধরনের কেমিক্যাল বা কৃত্রিম চিনি মুক্ত, সরাসরি বন থেকে সংগ্রহ করা।',
+      price: 1350.0,
+      discountPrice: 1150.0,
+      stock: 30,
+      images: const [
+        'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&q=80',
+      ],
+      rating: 4.9,
+      reviewCount: 312,
+      isFeatured: false,
+      isActive: true,
+      sellerName: 'ন্যাচারাল ফুডস',
+      categoryName: 'গ্রোসারি ও খাদ্যপণ্য',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+    ProductModel(
+      id: 'prod-6',
+      sellerId: 'seller-3',
+      categoryId: 'cat-5',
+      title: 'নর্ডিক ডিজাইন মিনিমালিস্ট টেবিল ল্যাম্প',
+      description: 'উষ্ণ আলোর আধুনিক বেডসাইড ল্যাম্প। টাচ কন্ট্রোল ব্রাইটনেস এডজাস্টমেন্ট এবং কাঠ ও মেটালের নিখুঁত ফিনিশিং।',
+      price: 3200.0,
+      discountPrice: 2600.0,
+      stock: 12,
+      images: const [
+        'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80',
+      ],
+      rating: 4.6,
+      reviewCount: 43,
+      isFeatured: false,
+      isActive: true,
+      sellerName: 'হোম ডেকর স্টুডিও',
+      categoryName: 'হোম ও লিভিং',
+      createdAt: DateTime(2026, 1, 1),
+    ),
+  ];
+
+  static const Map<String, dynamic> sellerStats = {
+    'totalProducts': 12,
+    'totalOrders': 84,
+    'totalRevenue': 15450.0,
+    'pendingOrders': 5,
+  };
+
+  static final List<OrderItemModel> sellerOrders = [
+    const OrderItemModel(
+      id: 'ord-101',
+      orderId: 'order-aaa1',
+      productId: 'prod-1',
+      sellerId: 'seller-1',
+      quantity: 1,
+      priceAtPurchase: 29990.0,
+      itemStatus: 'pending',
+      productTitle: 'Sony WH-1000XM5 ওয়্যারলেস হেডফোন',
+      productImage: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',
+    ),
+    const OrderItemModel(
+      id: 'ord-102',
+      orderId: 'order-aaa2',
+      productId: 'prod-3',
+      sellerId: 'seller-1',
+      quantity: 2,
+      priceAtPurchase: 1850.0,
+      itemStatus: 'processing',
+      productTitle: 'প্রিমিয়াম পিউর কটন ফর্মাল শার্ট',
+      productImage: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80',
+    ),
+    const OrderItemModel(
+      id: 'ord-103',
+      orderId: 'order-aaa3',
+      productId: 'prod-4',
+      sellerId: 'seller-1',
+      quantity: 1,
+      priceAtPurchase: 9800.0,
+      itemStatus: 'delivered',
+      productTitle: 'Logitech MX Master 3S ওয়্যারলেস মাউস',
+      productImage: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=800&q=80',
+    ),
+  ];
+}
