@@ -1,0 +1,33 @@
+name: Deploy Database Schema to Azure PostgreSQL
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'database/**'
+      - '.github/workflows/deploy-azure-db.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Apply Azure PostgreSQL schema
+        env:
+          PGHOST: ${{ secrets.AZURE_POSTGRES_HOST }}
+          PGPORT: '5432'
+          PGDATABASE: ${{ secrets.AZURE_POSTGRES_DB }}
+          PGUSER: ${{ secrets.AZURE_POSTGRES_USER }}
+          PGPASSWORD: ${{ secrets.AZURE_POSTGRES_PASSWORD }}
+          PGSSLMODE: require
+        run: |
+          psql -v ON_ERROR_STOP=1 -f database/azure_schema.sql
