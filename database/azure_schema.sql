@@ -3,8 +3,6 @@
 -- Idempotent schema adapted for standard PostgreSQL (Azure Flexible Server)
 -- ====================================================================
 
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
 -- ─── 1. USER PROFILES ───
 CREATE TABLE IF NOT EXISTS public.profiles (
   id uuid NOT NULL DEFAULT gen_random_uuid(),
